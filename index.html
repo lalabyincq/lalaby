@@ -544,6 +544,8 @@
   #topicDrawer .td-docbtn{border:0.5px solid var(--line2);background:var(--bg);color:var(--tx);
     border-radius:7px;padding:5px 12px;font:inherit;font-size:0.88em;cursor:pointer;}
   #topicDrawer .td-docbtn.on{background:var(--ac-bg);border-color:var(--ac);color:var(--ac);}
+  /* 专题页是 <a>：外观与按钮一致，但要有 display 才吃得到 padding */
+  #topicDrawer a.td-docbtn{display:inline-flex;align-items:center;text-decoration:none;line-height:1.5;}
   #topicDrawer .td-gap{color:var(--tx3);font-size:0.8em;margin-left:auto;}
   #topicDrawer .td-doc{display:none;flex:1;overflow:auto;padding:6px 18px 24px;border-top:0.5px solid var(--line);}
   #topicDrawer .td-doc.on{display:block;}
@@ -3237,6 +3239,12 @@ function openTopicDrawer(name, slug){
     if (s){ closeTopicDrawer(); openCard(s.uid); }
   });
   $("tdGap").textContent = t.gaps ? "时间缺口 " + t.gaps + " 处" : "无时间断口";
+  /* 专题页：静态生成、无需 token，外部读者也能读（抽屉要读私有库 JSON，分享出去别人打不开） */
+  const pageBtn = $("tdPageBtn");
+  if (t.page){
+    pageBtn.style.display = "";
+    pageBtn.href = "topics/" + t.page + ".html";
+  } else pageBtn.style.display = "none";
   const linkBtn = $("tdLinkBtn");
   linkBtn.textContent = "复制链接";
   linkBtn.onclick = async () => {
@@ -4640,6 +4648,7 @@ show("emptyView");
     <div class="td-foot">
       <button class="td-docbtn" id="tdLinkBtn" type="button" title="复制这个专题在这一站的链接">复制链接</button>
       <button class="td-docbtn" id="tdDocBtn" type="button">读全文</button>
+      <a class="td-docbtn" id="tdPageBtn" href="#" target="_blank" rel="noopener" title="在新标签页打开这篇专题的独立页面（不用登录，可直接分享）">专题页 ↗</a>
       <span class="td-gap" id="tdGap"></span>
     </div>
   </aside>
