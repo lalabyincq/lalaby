@@ -144,6 +144,13 @@
   #stylePopup button.on{background:var(--ac-bg);color:var(--ac);}
   .menu-popup{position:absolute;top:100%;right:8px;background:var(--bg);border:0.5px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:6px;min-width:240px;max-width:92vw;max-height:85vh;overflow:auto;z-index:10;}
   .menu-popup button{width:100%;text-align:left;margin:2px 0;padding:7px 10px;}
+  /* 专题独立页入口：是 <a> 不是 button，外观与菜单项一致 */
+  .menu-popup .mp-label{font-size:11px;color:var(--tx3);padding:6px 10px 2px;letter-spacing:.08em;}
+  .menu-popup a.menu-link{display:block;text-align:left;margin:2px 0;padding:7px 10px;
+    border-radius:6px;color:var(--tx);text-decoration:none;font-size:13px;}
+  .menu-popup a.menu-link:hover{background:var(--bg2);}
+  .menu-popup a.menu-link small{color:var(--tx3);font-size:11px;margin-left:6px;}
+  .menu-popup .mp-sep{height:0.5px;background:var(--line);margin:6px 4px;}
   .menu-popup #ghPanel{margin:4px 0;}
   .menu-popup #ghPanel summary{cursor:pointer;font-size:13px;color:var(--tx2);padding:6px 8px;border-radius:6px;}
   .menu-popup #ghPanel summary:hover{background:var(--bg2);}
@@ -599,6 +606,12 @@
   </span>
   <button id="menuBtn" class="menu-btn" aria-label="菜单" title="菜单">⋮</button>
   <div id="menuPopup" class="menu-popup" style="display:none;">
+    <!-- 专题独立页：写死在这里而不是从专题索引读——索引在私有库，外部读者没有 token 拉不到 -->
+    <div class="mp-label">专 题</div>
+    <a class="menu-link" href="topics/shufa.html">书法<small>复制链与禁令</small></a>
+    <a class="menu-link" href="topics/yuanshi.html">原始积累<small>差额与账本</small></a>
+    <a class="menu-link" href="topics/pingse.html">平色线<small>材料给出精度</small></a>
+    <div class="mp-sep"></div>
     <div id="menuTools"></div>
     <button id="homeBtn" style="display:none;">← 返回书架</button>
     <button id="newCardBtn" class="primary" style="display:none;">+ 新增卡片</button>
