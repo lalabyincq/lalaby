@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书法 · 编年卡片专题</title>
+<meta name="description" content="书法的价值不在「写得好看」，在于它把笔、墨、纸、石四种材料的限制，转成了一套可以被人格化的评价标准——所以它天然跨文明可比。">
+<meta property="og:title" content="书法 · 编年卡片专题">
+<meta property="og:description" content="书法的价值不在「写得好看」，在于它把笔、墨、纸、石四种材料的限制，转成了一套可以被人格化的评价标准——所以它天然跨文明可比。">
+<meta property="og:type" content="article">
+<style>
+:root{
+  --bg:#f7f4ee; --bg2:#fbf9f5; --tx:#2b2822; --tx2:#5f594e; --tx3:#8a8175;
+  --line:#ded6c6; --ac:#9a5f2a; --ac-bg:rgba(154,95,42,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1b1a17; --bg2:#22211d; --tx:#e6e1d6; --tx2:#b3ab9c; --tx3:#8b8478;
+        --line:#3a3730; --ac:#d9a05f; --ac-bg:rgba(217,160,95,.12);}
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  font-size:17px;line-height:1.95;text-rendering:optimizeLegibility;}
+a{color:inherit;}
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;
+  padding:10px 20px;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);
+  border-bottom:0.5px solid var(--line);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:13px;color:var(--tx2);}
+@media (prefers-color-scheme:dark){.top{background:rgba(27,26,23,.92);}}
+.top a{text-decoration:none;color:var(--tx2);}
+.top a:hover{color:var(--ac);}
+.top .sep{color:var(--tx3);}
+.top .rt{margin-left:auto;color:var(--tx3);}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+.hero{padding:44px 0 26px;border-bottom:0.5px solid var(--line);}
+.kicker{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.22em;
+  color:var(--tx3);text-transform:uppercase;margin-bottom:14px;}
+h1{font-size:2.15em;line-height:1.3;margin:0 0 12px;font-weight:600;letter-spacing:.02em;}
+.meta{font-family:system-ui,sans-serif;font-size:13px;color:var(--tx3);margin-bottom:22px;}
+.meta b{color:var(--tx2);font-weight:500;}
+.thesis{margin:0;padding:16px 20px;background:var(--ac-bg);border-left:3px solid var(--ac);
+  font-size:.95em;line-height:1.85;color:var(--tx2);}
+.thesis .lab{display:block;font-family:system-ui,sans-serif;font-size:11px;
+  letter-spacing:.16em;color:var(--ac);margin-bottom:6px;}
+nav.toc{padding:22px 0 6px;font-family:system-ui,sans-serif;font-size:13.5px;
+  display:flex;flex-wrap:wrap;gap:6px 16px;}
+nav.toc a{color:var(--tx2);text-decoration:none;border-bottom:0.5px dotted var(--line);}
+nav.toc a:hover{color:var(--ac);border-color:var(--ac);}
+main{padding-top:14px;}
+h2{font-size:1.28em;line-height:1.5;margin:2.1em 0 .7em;font-weight:600;
+  padding-bottom:.35em;border-bottom:0.5px solid var(--line);}
+h3{font-size:1.08em;margin:1.7em 0 .5em;font-weight:600;}
+p{margin:0 0 1.05em;}
+strong{font-weight:600;}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;
+  background:rgba(120,110,95,.13);padding:.12em .38em;border-radius:3px;}
+blockquote{margin:1.2em 0;padding:.1em 0 .1em 1.1em;border-left:2px solid var(--line);
+  color:var(--tx2);font-size:.95em;}
+blockquote p:last-child{margin-bottom:0;}
+ul,ol{margin:.6em 0 1.2em;padding-left:1.5em;}
+li{margin:.42em 0;}
+a.card{color:var(--ac);text-decoration:none;border-bottom:0.5px solid var(--ac);
+  white-space:nowrap;}
+a.card:hover{background:var(--ac-bg);}
+.foot{margin-top:56px;padding-top:22px;border-top:0.5px solid var(--line);
+  font-family:system-ui,sans-serif;font-size:13px;color:var(--tx3);line-height:1.9;}
+.foot .others{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 18px;}
+.foot .others a{color:var(--tx2);text-decoration:none;border-bottom:0.5px dotted var(--line);}
+.foot .others a:hover{color:var(--ac);}
+.foot .note{font-size:12px;color:var(--tx3);}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.9;}
+  .wrap{padding:0 20px 64px;}
+  .hero{padding:30px 0 20px;}
+  h1{font-size:1.72em;}
+  nav.toc{font-size:12.5px;gap:5px 12px;}
+  .top{padding:9px 16px;}
+  .top .rt{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="../index.html">编年卡片</a><span class="sep">/</span><span>专题</span>
+  <span class="rt">100（洛阳）— 1919（北京）</span>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">专题 · 书法</div>
+    <h1>书法</h1>
+    <div class="meta"><b>100（洛阳）— 1919（北京）</b>　12 站＋旁支 4　·　<a href="../index.html#t=%E4%B9%A6%E6%B3%95" style="color:inherit">在阅读页打开 ↗</a></div>
+    <p class="thesis"><span class="lab">一句话立场</span>书法的价值不在「写得好看」，在于它把<strong>笔、墨、纸、石</strong>四种材料的限制，转成了一套可以被人格化的评价标准——所以它天然跨文明可比。</p>
+  </header>
+  <nav class="toc"><a href="#s1">待答问题</a><a href="#s2">结论</a><a href="#s3">一、汉字段：复制链造出标准</a><a href="#s4">二、伊斯兰段：禁令给方向，纸给产能</a><a href="#s5">三、20 世纪：毛笔退场之后</a><a href="#s6">四、反例</a><a href="#s7">五、这条线缺什么</a></nav>
+  <main>
+<blockquote><p>综述层。声明 <code>书法.声明.md</code>｜素材 <code>书法.素材.md</code>｜缺口 <code>书法.待补.md</code></p><p>每条论断后的 <code>[[卡名]]</code> 点回原卡；标 <strong>L3</strong> 的是综述层新增判断，卡内没有对应段落。</p><p>本专题分两条线：汉字段 8 站（100—1919），伊斯兰段 4 站（630—1420）。两条线线内排序，不作跨线因果。</p></blockquote>
+<h2 id="s1">待答问题</h2>
+<p>同一种「用软笔写出的线」，为什么在中国成了士人的身份技术，在伊斯兰世界成了宗教建筑与书籍的一部分，到了 20 世纪又变成需要被拯救的国故？</p>
+<h2 id="s2">结论</h2>
+<ol><li><strong>中国书法之所以是「身份技术」，关键不在毛笔，在复制链</strong>：碑（刻）→ 拓（复制）→ 帖（汇编成范本）。每一步都把一次性的书写变成可流通的样本，「谁的字被刻、被拓、被编进帖」于是成了权力问题。<a class="card" href="../index.html#/100-%E6%B4%9B%E9%98%B3" title="回到卡片 100-洛阳">100-洛阳</a> <a class="card" href="../index.html#/750-%E9%95%BF%E5%AE%89" title="回到卡片 750-长安">750-长安</a> <a class="card" href="../index.html#/1000-%E5%BC%80%E5%B0%81" title="回到卡片 1000-开封">1000-开封</a></li><li><strong>伊斯兰世界的书法之所以是「建筑与书籍的一部分」，在于禁令与纸的合流</strong>：禁像把字推到图像的位置，纸把抄写变成产业，两者合起来让书法成为装饰体系的核心，而非个人笔迹的竞赛。<a class="card" href="../index.html#/630-%E9%BA%A6%E5%8A%A0" title="回到卡片 630-麦加">630-麦加</a> <a class="card" href="../index.html#/800-%E5%B7%B4%E6%A0%BC%E8%BE%BE" title="回到卡片 800-巴格达">800-巴格达</a> <a class="card" href="../index.html#/1420-%E8%B5%AB%E6%8B%89%E7%89%B9" title="回到卡片 1420-赫拉特">1420-赫拉特</a></li><li><strong>20 世纪中国把书法变成「国故」，是毛笔退出日常工具之后的补救</strong>：金石学把标准从「帖」移回「碑」，等于把评价权从宫廷与刻帖商手里移交给学者。这一步的起点在 1800 年前后的杭州——阮元把书法分成南北两派，先替「碑」争到了正统。<a class="card" href="../index.html#/1800-%E6%9D%AD%E5%B7%9E" title="回到卡片 1800-杭州">1800-杭州</a> <a class="card" href="../index.html#/1919-%E5%8C%97%E4%BA%AC" title="回到卡片 1919-北京">1919-北京</a></li></ol>
+<p><strong>L3</strong>：三条论断共用一个前提——书法的价值标准总是由「谁能复制、复制什么」决定，而不是由「写得好不好」决定。这个前提可以被下面第四节的反例削弱，但不能被完全推翻。</p>
+<h2 id="s3">一、汉字段：复制链造出标准</h2>
+<p>东汉的碑刻把隶书定型。这一步的意义常被读成「书法变美了」，实际发生的是另一件事：<strong>字被刻进石头，就有了一个不随人走的公共版本</strong>。画像石与碑刻同属一个石作产业，「以孝治天下」的国家意识形态提供订单，隶书的程式美是镌刻工艺与文书制度的合谋。与此同时，破布制成的优质纸从约公元 100 年起就有了，并很快取代笨重的木片竹条——<strong>书写成本降下来，刻石的成本没降</strong>，两种媒介从此分工。<a class="card" href="../index.html#/100-%E6%B4%9B%E9%98%B3" title="回到卡片 100-洛阳">100-洛阳</a></p>
+<p>东晋把重心从石头移到纸上。王羲之的贡献被记在书体上：隶、草、行、楷各体已大备，他把行、楷推进变化，发展出草、楷结合的行书，既符合书写规律，又便捷易识。<a class="card" href="../index.html#/350-%E5%BB%BA%E5%BA%B7" title="回到卡片 350-建康">350-建康</a> 到南朝，这套笔法变成士族内部代代相守的家学——<strong>书法第一次以「世家传承」的方式组织生产</strong>，江南庄园经济给它提供了审美的闲暇，成熟的造纸让作品得以流传。<a class="card" href="../index.html#/550-%E5%BB%BA%E5%BA%B7" title="回到卡片 550-建康">550-建康</a></p>
+<p>唐代把「样本」制度化。太宗倡导艺术、推动规范确立，碑上镌刻名家撰写的文字；汉代发明纸之后拓碑得以实现，<strong>拓片汇聚起来、缩版印刷，就成为法帖</strong>。习字者以笔墨临习，范本从此可以脱离原石流通。同一时期，颜真卿把汉隶的力量与二王的典雅融在一起，而他的字因书法以外的原因长期不得宫廷青睐，直到明代才成为主流——<strong>评价标准的更替，比书写本身慢得多</strong>。<a class="card" href="../index.html#/750-%E9%95%BF%E5%AE%89" title="回到卡片 750-长安">750-长安</a></p>
+<p>北宋把复制推到极致。992 年刊印的《淳化阁帖》是最早的法帖之一，名家法书从碑刻上拓下、装订成册，数量大增，文人士大夫精心研习；米芾认为其中收了不少伪作，而法帖的流行程度丝毫未减。<a class="card" href="../index.html#/1000-%E5%BC%80%E5%B0%81" title="回到卡片 1000-开封">1000-开封</a> <strong>L3</strong>：伪作问题本身就是证据——当「范本」成为可以编选、可以作伪的商品，书法就不再是写字，而是一门需要鉴定的学问。</p>
+<p>元代拐到另一条路上：书法附着于画。杨维桢以狂野的形式在顾安的墨竹上赋诗，倪瓒在画上另纸加长跋——<strong>题跋让字成为画面的一部分</strong>，书法从此有了「不靠碑、不靠帖」的第二种存在方式。<a class="card" href="../index.html#/1279-%E5%A4%A7%E9%83%BD" title="回到卡片 1279-大都">1279-大都</a></p>
+<p>清代中叶，这条线拐回石面。阮元在杭州编《两浙金石志》、建诂经精舍，把二十年的访碑整理成《南北书派论》：书法本来分南北两派，南派长于启牍、减笔到不可识，北派长于碑榜、笔笔落在石头上；北宋《阁帖》盛行之后，中原碑版任其风化，北派隐没八百年。这个说法的要害，是把评价的根据从摹刻的墨迹移回书丹的原石——拓本直接从原石取，复制链上少一道临摹，笔法因此可以被看回来。<a class="card" href="../index.html#/1800-%E6%9D%AD%E5%B7%9E" title="回到卡片 1800-杭州">1800-杭州</a> <strong>L3</strong>：碑学是汉字段的第二次反向运动——第一次是元代题跋把字从碑上移到画上，第二次是清代把字从帖上移回碑上；两次都由「字该附着在哪里」这个问题触发。</p>
+<h2 id="s4">二、伊斯兰段：禁令给方向，纸给产能</h2>
+<p>麦加确立的是一条禁令：认主独一在神学上排除造像，艺术创造力整体转向书法、几何与植物纹。<a class="card" href="../index.html#/630-%E9%BA%A6%E5%8A%A0" title="回到卡片 630-麦加">630-麦加</a> 这是世界艺术史上最大的一次路线分流，而它的逻辑极简单——<strong>不能画神，就把神的话写得极好</strong>。</p>
+<p>禁令需要物质条件才能变成产业。751 年怛罗斯之战后造纸术西传，撒马尔罕与巴格达相继建起纸坊，取代羊皮纸；抄书业随之爆发，为书法与插图提供革命性的媒介。<a class="card" href="../index.html#/800-%E5%B7%B4%E6%A0%BC%E8%BE%BE" title="回到卡片 800-巴格达">800-巴格达</a> <strong>L3</strong>：麦加给的是「应该写」，巴格达给的是「写得起」——两件事隔了一百七十年，中间靠的是一批战俘和一条商路。</p>
+<p>纸沿商路继续西行，走到撒哈拉边缘。廷巴克图的泥砖清真寺以芦木脚手架式立面成为西非萨赫勒的美学签名，《古兰经》手抄本的彩饰与黑金书法形成跨撒哈拉的装帧学；学者家族世代抄书，藏书楼经济供养城市学术。<a class="card" href="../index.html#/1324-%E5%BB%B7%E5%B7%B4%E5%85%8B%E5%9B%BE" title="回到卡片 1324-廷巴克图">1324-廷巴克图</a> 再往东，赫拉特把书籍工艺推到顶点：纸、颜料（青金石蓝、金箔、朱砂）、极细的松鼠毛笔、抛光与压光、皮革压印与漆绘装帧，五种材料在此合流。<strong>技术目标是「不露笔痕的平整」。</strong><a class="card" href="../index.html#/1420-%E8%B5%AB%E6%8B%89%E7%89%B9" title="回到卡片 1420-赫拉特">1420-赫拉特</a></p>
+<p><strong>L3</strong>：这一句是本专题最关键的对读点——<strong>同一种软笔，中国求「见笔」，伊斯兰求「不见笔」</strong>。中国的评价标准长在「笔迹可辨」上（谁写的、什么体、哪一笔有来历），伊斯兰的标准长在「誊抄无误、装饰无瑕」上（写的是同一部经，差别在工艺精度）。两条线都精致到极点，方向相反。</p>
+<h2 id="s5">三、20 世纪：毛笔退场之后</h2>
+<p>1919 年的北京面对的是一个新问题：毛笔正在退出日常书写，书法失去了「顺手就练」的场景。回应有两条：一条是把它变成学科与国故，另一条是把它的标准往前挪——19 世纪最后几十年，金石家从金石刻辞中复兴了书法的古典形态，这股热情与上海新贵对「色彩绚丽、易于理解」的绘画需求结合，催生了海派，赵之谦、吴昌硕是这条线的代表。<a class="card" href="../index.html#/1919-%E5%8C%97%E4%BA%AC" title="回到卡片 1919-北京">1919-北京</a></p>
+<p><strong>L3</strong>：金石学的位置很微妙。它把标准从「帖」（宋代以来的复制链产物）移回「碑」（汉代的原石），表面上是复古，实际是<strong>把评价权从宫廷与刻帖商手里夺回给有拓片、有学识的学者</strong>。书法成为「国故」，不是因为它老了，是因为它需要一个新的权威来定义什么算好。</p>
+<h2 id="s6">四、反例</h2>
+<p><strong>反例一：东晋解释不了。</strong> 纸已成熟、隶楷已备，为什么「个人笔迹」的崇拜偏偏出现在 350 年的建康？材料条件在这里是必要不充分——真正的变量是门阀：书法成为家族基因，写得好等于出身正。<a class="card" href="../index.html#/350-%E5%BB%BA%E5%BA%B7" title="回到卡片 350-建康">350-建康</a> <strong>L3</strong>：这一条对第一节的「复制链决定论」是实质性的削弱。复制链能解释「范本如何流通」，解释不了「为什么某个人的字值得被当作范本」。</p>
+<p><strong>反例二：元代题跋绕开了复制链。</strong> 题跋既不刻、也不拓，它把字直接留在画上，评价标准随之变成「与画合不合」。<a class="card" href="../index.html#/1279-%E5%A4%A7%E9%83%BD" title="回到卡片 1279-大都">1279-大都</a> 这说明书法至少有两条独立的合法性来源：<strong>碑帖的公共性</strong>与<strong>书画的私人性</strong>。</p>
+<p><strong>反例三：伊斯兰世界并非没有名家。</strong> 廷巴克图与赫拉特的抄本上有书手署名，也有师徒谱系；但被记录下来的价值仍是「抄得准、装饰精」，不是「这一笔像谁」。<a class="card" href="../index.html#/1324-%E5%BB%B7%E5%B7%B4%E5%85%8B%E5%9B%BE" title="回到卡片 1324-廷巴克图">1324-廷巴克图</a> <a class="card" href="../index.html#/1420-%E8%B5%AB%E6%8B%89%E7%89%B9" title="回到卡片 1420-赫拉特">1420-赫拉特</a> <strong>L3</strong>：同一门技艺可以长出两套完全不同的「什么算好」，这说明技术条件只划定可能性，价值排序由宗教与政治决定。</p>
+<h2 id="s7">五、这条线缺什么</h2>
+<ul><li><strong>1000 → 1279 之间 279 年无节点</strong>：宋元之际的刻帖、拓本流通没有卡，而这一段正是「复制技术改变书写评价」的关键。</li><li><strong>1279 → 1800 之间 521 年无节点</strong>（2026-12-01 复核）：碑学已由 <code>1800-杭州</code> 补上，但明代与清初（董其昌、傅山一路）没有站，这一段仍超出本库密度口径（1500 年后按 100 年计）。<strong>已裁决为有意跳过</strong>：缺的是一张明代书写卡，不是中间环节——碑学接的仍是宋元刻帖留下的拓本问题，补站等于扩库。</li><li><strong>1800 → 1919 之间 119 年</strong>：碑学到金石学、考古学的过渡只有两端，中间缺民国初年的收藏、影印与大学建制。<strong>已裁决为有意跳过</strong>：同一段学术迁移，中间没有机制断裂，硬插一站只会把两端的论断再说一遍。</li><li><strong>伊斯兰段 800 → 1324 之间 524 年无节点</strong>：波斯细密画的书画合流与开罗的抄写中心都在库外，1450 与 1300 两张只有附带提及。<strong>已裁决为有意跳过</strong>：这段的驱动（禁像→纸→抄本）两端已各写一次，中间站要的是新材料而非新年份。</li><li><strong>日本（假名书法）完全没有卡</strong>，汉字圈的另一半缺席。</li><li><strong>伊斯兰段的四张卡多属「附带提及」</strong>：真正讨论书写工具与品评标准的只有 800 与 1420，630 与 1324 各只有一句。</li></ul>
+<h2 id="s8">附：本文用到的卡</h2>
+<p>汉字段 8：<a class="card" href="../index.html#/100-%E6%B4%9B%E9%98%B3" title="回到卡片 100-洛阳">100-洛阳</a>、<a class="card" href="../index.html#/350-%E5%BB%BA%E5%BA%B7" title="回到卡片 350-建康">350-建康</a>、<a class="card" href="../index.html#/550-%E5%BB%BA%E5%BA%B7" title="回到卡片 550-建康">550-建康</a>、<a class="card" href="../index.html#/750-%E9%95%BF%E5%AE%89" title="回到卡片 750-长安">750-长安</a>、<a class="card" href="../index.html#/1000-%E5%BC%80%E5%B0%81" title="回到卡片 1000-开封">1000-开封</a>、<a class="card" href="../index.html#/1279-%E5%A4%A7%E9%83%BD" title="回到卡片 1279-大都">1279-大都</a>、<a class="card" href="../index.html#/1800-%E6%9D%AD%E5%B7%9E" title="回到卡片 1800-杭州">1800-杭州</a>、<a class="card" href="../index.html#/1919-%E5%8C%97%E4%BA%AC" title="回到卡片 1919-北京">1919-北京</a></p>
+<p>伊斯兰段 4：<a class="card" href="../index.html#/630-%E9%BA%A6%E5%8A%A0" title="回到卡片 630-麦加">630-麦加</a>、<a class="card" href="../index.html#/800-%E5%B7%B4%E6%A0%BC%E8%BE%BE" title="回到卡片 800-巴格达">800-巴格达</a>、<a class="card" href="../index.html#/1324-%E5%BB%B7%E5%B7%B4%E5%85%8B%E5%9B%BE" title="回到卡片 1324-廷巴克图">1324-廷巴克图</a>、<a class="card" href="../index.html#/1420-%E8%B5%AB%E6%8B%89%E7%89%B9" title="回到卡片 1420-赫拉特">1420-赫拉特</a></p>
+<p>旁支 4（资格未过第 3 条）：1300-德里、1450-开罗、1600-伊斯坦布尔、1863-开罗</p>
+  </main>
+  <footer class="foot">
+    <div>其他专题</div>
+    <div class="others"><a href="yuanshi.html">原始积累 · -146（迦太基）— 1885（刚果）</a><a href="pingse.html">平色线 · 476（拉文纳）— 1962（纽约）</a></div>
+    <div class="note">本页由综述层机械生成，每条论断后的卡名可点回原卡。标 <b>L3</b> 的是综述层新增判断，卡内没有对应段落。</div>
+    <div class="note">生成于 2026-12-01 ｜ 共 16 张卡 ｜ 个人学习项目，非商业自用</div>
+  </footer>
+</div>
+</body>
+</html>
