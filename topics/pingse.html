@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平色线 · 编年卡片专题</title>
+<meta name="description" content="平色的源头是材料的最小单位；约束先被当成省力手段，再被读成有意为之，最后被赋予价值。">
+<meta property="og:title" content="平色线 · 编年卡片专题">
+<meta property="og:description" content="平色的源头是材料的最小单位；约束先被当成省力手段，再被读成有意为之，最后被赋予价值。">
+<meta property="og:type" content="article">
+<style>
+:root{
+  --bg:#f7f4ee; --bg2:#fbf9f5; --tx:#2b2822; --tx2:#5f594e; --tx3:#8a8175;
+  --line:#ded6c6; --ac:#9a5f2a; --ac-bg:rgba(154,95,42,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1b1a17; --bg2:#22211d; --tx:#e6e1d6; --tx2:#b3ab9c; --tx3:#8b8478;
+        --line:#3a3730; --ac:#d9a05f; --ac-bg:rgba(217,160,95,.12);}
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  font-size:17px;line-height:1.95;text-rendering:optimizeLegibility;}
+a{color:inherit;}
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;
+  padding:10px 20px;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);
+  border-bottom:0.5px solid var(--line);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:13px;color:var(--tx2);}
+@media (prefers-color-scheme:dark){.top{background:rgba(27,26,23,.92);}}
+.top a{text-decoration:none;color:var(--tx2);}
+.top a:hover{color:var(--ac);}
+.top .sep{color:var(--tx3);}
+.top .rt{margin-left:auto;color:var(--tx3);}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+.hero{padding:44px 0 26px;border-bottom:0.5px solid var(--line);}
+.kicker{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.22em;
+  color:var(--tx3);text-transform:uppercase;margin-bottom:14px;}
+h1{font-size:2.15em;line-height:1.3;margin:0 0 12px;font-weight:600;letter-spacing:.02em;}
+.meta{font-family:system-ui,sans-serif;font-size:13px;color:var(--tx3);margin-bottom:22px;}
+.meta b{color:var(--tx2);font-weight:500;}
+.thesis{margin:0;padding:16px 20px;background:var(--ac-bg);border-left:3px solid var(--ac);
+  font-size:.95em;line-height:1.85;color:var(--tx2);}
+.thesis .lab{display:block;font-family:system-ui,sans-serif;font-size:11px;
+  letter-spacing:.16em;color:var(--ac);margin-bottom:6px;}
+nav.toc{padding:22px 0 6px;font-family:system-ui,sans-serif;font-size:13.5px;
+  display:flex;flex-wrap:wrap;gap:6px 16px;}
+nav.toc a{color:var(--tx2);text-decoration:none;border-bottom:0.5px dotted var(--line);}
+nav.toc a:hover{color:var(--ac);border-color:var(--ac);}
+main{padding-top:14px;}
+h2{font-size:1.28em;line-height:1.5;margin:2.1em 0 .7em;font-weight:600;
+  padding-bottom:.35em;border-bottom:0.5px solid var(--line);}
+h3{font-size:1.08em;margin:1.7em 0 .5em;font-weight:600;}
+p{margin:0 0 1.05em;}
+strong{font-weight:600;}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;
+  background:rgba(120,110,95,.13);padding:.12em .38em;border-radius:3px;}
+blockquote{margin:1.2em 0;padding:.1em 0 .1em 1.1em;border-left:2px solid var(--line);
+  color:var(--tx2);font-size:.95em;}
+blockquote p:last-child{margin-bottom:0;}
+ul,ol{margin:.6em 0 1.2em;padding-left:1.5em;}
+li{margin:.42em 0;}
+a.card{color:var(--ac);text-decoration:none;border-bottom:0.5px solid var(--ac);
+  white-space:nowrap;}
+a.card:hover{background:var(--ac-bg);}
+.foot{margin-top:56px;padding-top:22px;border-top:0.5px solid var(--line);
+  font-family:system-ui,sans-serif;font-size:13px;color:var(--tx3);line-height:1.9;}
+.foot .others{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 18px;}
+.foot .others a{color:var(--tx2);text-decoration:none;border-bottom:0.5px dotted var(--line);}
+.foot .others a:hover{color:var(--ac);}
+.foot .note{font-size:12px;color:var(--tx3);}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.9;}
+  .wrap{padding:0 20px 64px;}
+  .hero{padding:30px 0 20px;}
+  h1{font-size:1.72em;}
+  nav.toc{font-size:12.5px;gap:5px 12px;}
+  .top{padding:9px 16px;}
+  .top .rt{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="../index.html">编年卡片</a><span class="sep">/</span><span>专题</span>
+  <span class="rt">476（拉文纳）— 1962（纽约）</span>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">专题 · 平色线</div>
+    <h1>平色线</h1>
+    <div class="meta"><b>476（拉文纳）— 1962（纽约）</b>　14 站＋旁支 4　·　<a href="../index.html#t=%E5%B9%B3%E8%89%B2%E7%BA%BF" style="color:inherit">在阅读页打开 ↗</a></div>
+    <p class="thesis"><span class="lab">一句话立场</span>平色的源头是材料的最小单位；约束先被当成省力手段，再被读成有意为之，最后被赋予价值。</p>
+  </header>
+  <nav class="toc"><a href="#s1">待答问题</a><a href="#s2">结论</a><a href="#s3">一、材料给出精度上限</a><a href="#s4">二、成本表把「平」写成标准</a><a href="#s5">三、谁把「平」说成主张</a><a href="#s6">四、反例</a><a href="#s7">五、这条线缺什么</a></nav>
+  <main>
+<blockquote><p>综述层。声明 <code>平色线.声明.md</code>｜素材 <code>平色线.素材.md</code>｜缺口 <code>平色线.待补.md</code></p><p>每条论断后的 <code>[[卡名]]</code> 点回原卡；标 <strong>L3</strong> 的是综述层新增判断，卡内没有对应段落。</p></blockquote>
+<h2 id="s1">待答问题</h2>
+<p>颜色为什么在印刷与绘画里都变成一片一片的平块？这一次次「平」，是省力的结果，还是审美的选择？</p>
+<h2 id="s2">结论</h2>
+<ol><li><strong>平色第一次出现的地方，都是材料的最小单位，与省力无关</strong>：镶嵌的一片石子、玻璃窗的一片玻璃、木版的一片色、石版的一片版。<a class="card" href="../index.html#/476-%E6%8B%89%E6%96%87%E7%BA%B3" title="回到卡片 476-拉文纳">476-拉文纳</a> <a class="card" href="../index.html#/1220-%E6%B2%99%E7%89%B9%E5%B0%94" title="回到卡片 1220-沙特尔">1220-沙特尔</a> <a class="card" href="../index.html#/1765-%E6%B1%9F%E6%88%B7" title="回到卡片 1765-江户">1765-江户</a> <a class="card" href="../index.html#/1892-%E5%B7%B4%E9%BB%8E" title="回到卡片 1892-巴黎">1892-巴黎</a></li><li><strong>「省力」是第二阶段才出现的话</strong>：复制量一大，平成为成本表上唯一划算的选项，它从限制变成工艺标准。<a class="card" href="../index.html#/1765-%E6%B1%9F%E6%88%B7" title="回到卡片 1765-江户">1765-江户</a> <a class="card" href="../index.html#/1892-%E5%B7%B4%E9%BB%8E" title="回到卡片 1892-巴黎">1892-巴黎</a> <a class="card" href="../index.html#/1926-%E5%BE%B7%E7%BB%8D" title="回到卡片 1926-德绍">1926-德绍</a></li><li><strong>第三阶段才是审美</strong>：平被当成一种主张说出来，说出它的是画家与教员，不是工匠。<a class="card" href="../index.html#/1897-%E5%A1%94%E5%B8%8C%E6%8F%90" title="回到卡片 1897-塔希提">1897-塔希提</a> <a class="card" href="../index.html#/1907-%E5%B7%B4%E9%BB%8E" title="回到卡片 1907-巴黎">1907-巴黎</a> <a class="card" href="../index.html#/1962-%E7%BA%BD%E7%BA%A6" title="回到卡片 1962-纽约">1962-纽约</a></li></ol>
+<p><strong>L3</strong>：三个阶段在材料上是先后关系（先有工艺，后有说法），在时间上却重叠——1926 年的包豪斯同时在做第二阶段与第三阶段的事。把它读成一条单行道，会漏掉这个重叠。</p>
+<h2 id="s3">一、材料给出精度上限</h2>
+<p>拉文纳的镶嵌不是用颜色画画，是用「块」拼画。一块石子或一片玻璃就是一片平色，相邻两色不调和、不叠压，边界只能硬碰；金底的作用不在「背景」，它把场面从自然光里挪走，让金色代替空气。以最小材料单位为单位，这套做法天然排斥连续的明暗过渡——<strong>平是材料给出的精度上限，与画师会不会画立体无关</strong>。<a class="card" href="../index.html#/476-%E6%8B%89%E6%96%87%E7%BA%B3" title="回到卡片 476-拉文纳">476-拉文纳</a></p>
+<p>七百五十年后，欧洲把这件事搬到墙上。沙特尔的一扇窗就是一整套色块：玻璃按色烧制，铅条把画面切成小格，一格只能是一色；过渡要靠相邻两格并置，不能靠调。玻璃比石子薄、比石子透，进光的方式变了，规则没变——一个材料单位，一片色。这里还多出一条：颜色可以自由选，不必迁就自然的色调层次，因为窗要讲的是故事，不是光线。<a class="card" href="../index.html#/1220-%E6%B2%99%E7%89%B9%E5%B0%94" title="回到卡片 1220-沙特尔">1220-沙特尔</a></p>
+<p>再过四百六十年，江户的版画走到同一个位置上。一块版只认一片平色，相邻色要么留一道白线、要么硬接，渐变必须另做一版、或在版上擦出来，属于例外工序。画师动笔之前就知道哪些效果画得出来、哪些画不出来，画面因此向「大块面加硬轮廓」收拢。<a class="card" href="../index.html#/1680-%E6%B1%9F%E6%88%B7" title="回到卡片 1680-江户">1680-江户</a></p>
+<p>再往前一步，1765 年的一色一版把「一片色一块版」推到全色：颜色只能以整片为单位落纸，深浅过渡要么在版上擦（暈し），要么另开一版。锦绘的丰富因此不表现为调子连续，而表现为色块数量多、每一块都干净。<a class="card" href="../index.html#/1765-%E6%B1%9F%E6%88%B7" title="回到卡片 1765-江户">1765-江户</a></p>
+<p>同一套逻辑在人物脸上被推到极端。1794 年的云母摺把整片地子只上一色，再在表面留一层极细的光泽，层次不靠明暗，靠转动纸张时浮现——它不在明暗里，在观看角度里。写乐的黑云母摺是同一逻辑的另一种写法：暗底平到没有变化，人物的轮廓与纹样于是全部由线承担。<a class="card" href="../index.html#/1794-%E6%B1%9F%E6%88%B7" title="回到卡片 1794-江户">1794-江户</a></p>
+<p>三十年后，北斋把「平」从人物移到风景：天空用水洗版擦出渐变，山与浪仍是一块一块的平色，边缘极硬。画面既然只是印了色的纸，画框就不必当窗户，可以当裁刀——构图上的越界与颜色上的平，是同一套材料观的两面。<a class="card" href="../index.html#/1835-%E6%B1%9F%E6%88%B7" title="回到卡片 1835-江户">1835-江户</a></p>
+<p>这三处（拉文纳、江户、石版）彼此不知道对方存在，却收敛到同一条规则：<strong>一个材料单位就是一片色</strong>。<strong>L3</strong>：这不是传播，是同样的约束在同样的位置上给出同样的解——所以谈「浮世绘影响了现代平面性」时要小心，影响的是「看到一种可能」，不是「发明一种做法」。</p>
+<h2 id="s4">二、成本表把「平」写成标准</h2>
+<p>1892 年的石版招贴把话说白了：一张版一种色，印量越大越便宜；任何渐变都要多一道手工，报价单上立刻显形。所以这一年的「平」首先是价格表上的形状，其次才是风格——广告要的是一眼认得出，平色正好是印得最便宜、看得最清楚的那一档。<a class="card" href="../index.html#/1892-%E5%B7%B4%E9%BB%8E" title="回到卡片 1892-巴黎">1892-巴黎</a></p>
+<p>1926 年的包豪斯把它推到规范层：一块色域要能在凸版、石版、丝网上同样印出来，也要能放大到招牌上不变形，渐变做不到这一点。于是「平」在这里不再需要美学理由，它是一条工艺标准——标准一旦立住，视觉习惯就跟着改。<a class="card" href="../index.html#/1926-%E5%BE%B7%E7%BB%8D" title="回到卡片 1926-德绍">1926-德绍</a></p>
+<p><strong>L3</strong>：从「只能平」到「必须平」，转折点是复制量越过某个阈值之后，稿费与版费的结构变了。这一层最容易被后来的写作倒着读，仿佛工匠一开始就在追求「现代感」。</p>
+<h2 id="s5">三、谁把「平」说成主张</h2>
+<p>高更把平色从印刷条件变成绘画主张：色块之间不做过渡，边缘直接相接，画面像贴在墙上的一幅图。他给的理由是「原始」；手法上，这与版画的语法是同一套——颜色以整片为单位，线负责分界。<a class="card" href="../index.html#/1897-%E5%A1%94%E5%B8%8C%E6%8F%90" title="回到卡片 1897-塔希提">1897-塔希提</a></p>
+<p>1907 年这里出现分岔：野兽派接走平色，把它推向纯色块的并置；立体派接走结构，把平面当成可以拆解的舞台。两条路都从「画面是平的」出发，一条用颜色承认它，一条用形体利用它。<a class="card" href="../index.html#/1907-%E5%B7%B4%E9%BB%8E" title="回到卡片 1907-巴黎">1907-巴黎</a></p>
+<p>到了 1962 年，丝网把颜色简化成一片一片的漏印区域：一色一网，渐变几乎没有位置。浮世绘那套「一色一版」的逻辑在这里以工业形式重复了一遍——<strong>约束没有消失，只是从木版换成了网框与感光胶</strong>。<a class="card" href="../index.html#/1962-%E7%BA%BD%E7%BA%A6" title="回到卡片 1962-纽约">1962-纽约</a></p>
+<h2 id="s6">四、反例</h2>
+<p><strong>反例一：印象派拿走了「切断」，没有拿走「平色」。</strong> 1874 年的巴黎，莫奈与雷诺阿仍用碎笔触堆出光的振动，画面由无数小色点构成，而非由几块平色拼成。如果「看到日本版画就会学平色」，这里最应该发生，但没有发生。<a class="card" href="../index.html#/1874-%E5%B7%B4%E9%BB%8E" title="回到卡片 1874-巴黎">1874-巴黎</a> <strong>L3</strong>：这说明「约束→审美」不是自动的，中间必须有一个人把成本理由翻译成形式理由——招贴商与包豪斯教员干了这件事，画廊没有。</p>
+<p><strong>反例二：拉文纳的平比壁画更费工。</strong> <strong>L3</strong>：镶嵌要把石子一块块敲、一块块嵌，工时远高于湿壁画。它证明「平」不必以省力为前提，也提醒第一节的「材料决定」不等于「成本决定」：材料决定的是精度上限，成本决定的只是「在可选方案里选哪个」。<a class="card" href="../index.html#/476-%E6%8B%89%E6%96%87%E7%BA%B3" title="回到卡片 476-拉文纳">476-拉文纳</a></p>
+<p><strong>反例三（弱）：马内的黑白石版。</strong> 1865 年的石版在马内手里还是黑白的「一瞥」，到劳特累克才变成平色广告。同一项技术，早了二十七年，没有长出平色招贴。<a class="card" href="../index.html#/1865-%E5%B7%B4%E9%BB%8E" title="回到卡片 1865-巴黎">1865-巴黎</a> <strong>L3</strong>：技术到位不等于形式到位，还需一个「非用平色不可」的用途——广告主与印刷商给了这个用途，画室没给。</p>
+<h2 id="s7">五、这条线缺什么</h2>
+<ul><li><strong>476 → 1220 → 1680 两段仍各差 744 年与 460 年</strong>（2026-12-01 复核）：中段已由 <code>1220-沙特尔</code> 补上——彩色玻璃把颜色按铅条分格，一格一色，机制上接得住石子与木版两端；但按本库密度口径（1500 年前按 300 年计），两段都还超阈值。仍无站的平色传统：伊斯兰几何纹样、中国木版套色（饾版与拱花）、罗曼壁画。</li><li><strong>1871 伦敦、1880 巴黎只有链接，没有专门讨论平色的段落</strong>，按资格条件只中两条，够不上主轴。</li><li><strong>引文只覆盖 1680—1835 四站</strong>（Ficke 1915 / Amsden 1905 的逐字引文），其余各站靠贡布里希与自撰段落，对外发布时须逐条注明依据级别。</li></ul>
+<h2 id="s8">附：本文用到的卡</h2>
+<p>主轴 14：<a class="card" href="../index.html#/476-%E6%8B%89%E6%96%87%E7%BA%B3" title="回到卡片 476-拉文纳">476-拉文纳</a>、<a class="card" href="../index.html#/1220-%E6%B2%99%E7%89%B9%E5%B0%94" title="回到卡片 1220-沙特尔">1220-沙特尔</a>、<a class="card" href="../index.html#/1680-%E6%B1%9F%E6%88%B7" title="回到卡片 1680-江户">1680-江户</a>、<a class="card" href="../index.html#/1765-%E6%B1%9F%E6%88%B7" title="回到卡片 1765-江户">1765-江户</a>、<a class="card" href="../index.html#/1794-%E6%B1%9F%E6%88%B7" title="回到卡片 1794-江户">1794-江户</a>、<a class="card" href="../index.html#/1835-%E6%B1%9F%E6%88%B7" title="回到卡片 1835-江户">1835-江户</a>、<a class="card" href="../index.html#/1871-%E4%BC%A6%E6%95%A6" title="回到卡片 1871-伦敦">1871-伦敦</a>、<a class="card" href="../index.html#/1874-%E5%B7%B4%E9%BB%8E" title="回到卡片 1874-巴黎">1874-巴黎</a>、<a class="card" href="../index.html#/1880-%E5%B7%B4%E9%BB%8E" title="回到卡片 1880-巴黎">1880-巴黎</a>、<a class="card" href="../index.html#/1892-%E5%B7%B4%E9%BB%8E" title="回到卡片 1892-巴黎">1892-巴黎</a>、<a class="card" href="../index.html#/1897-%E5%A1%94%E5%B8%8C%E6%8F%90" title="回到卡片 1897-塔希提">1897-塔希提</a>、<a class="card" href="../index.html#/1907-%E5%B7%B4%E9%BB%8E" title="回到卡片 1907-巴黎">1907-巴黎</a>、<a class="card" href="../index.html#/1926-%E5%BE%B7%E7%BB%8D" title="回到卡片 1926-德绍">1926-德绍</a>、<a class="card" href="../index.html#/1962-%E7%BA%BD%E7%BA%A6" title="回到卡片 1962-纽约">1962-纽约</a></p>
+<p>旁支 4：1865-巴黎、1894-伦敦、1905-图恩、1912-柏林</p>
+  </main>
+  <footer class="foot">
+    <div>其他专题</div>
+    <div class="others"><a href="shufa.html">书法 · 100（洛阳）— 1919（北京）</a><a href="yuanshi.html">原始积累 · -146（迦太基）— 1885（刚果）</a></div>
+    <div class="note">本页由综述层机械生成，每条论断后的卡名可点回原卡。标 <b>L3</b> 的是综述层新增判断，卡内没有对应段落。</div>
+    <div class="note">生成于 2026-12-01 ｜ 共 18 张卡 ｜ 个人学习项目，非商业自用</div>
+  </footer>
+</div>
+</body>
+</html>
