@@ -36,7 +36,7 @@
     - 朗读模块：折叠读法只读展开后的正文，跳过 summary 标签；图注/普通引文块不受影响
 -->
 <style>
-  :root{--bg:#ffffff;--bg2:#f5f4f0;--line:#d9d7cf;--line2:#b4b2a9;--tx:#2c2c2a;--tx2:#5f5e5a;--tx3:#888780;--ac:#185fa5;--ac-bg:#e6f1fb;--ok:#0f6e56;--ok-bg:#e1f5ee;--warn:#993c1d;--warn-bg:#faece7;--fs:17px;}
+  :root{--bg:#ffffff;--bg2:#f5f4f0;--line:#d9d7cf;--line2:#b4b2a9;--tx:#2c2c2a;--tx2:#5f5e5a;--tx3:#6b6a64;--ac:#185fa5;--ac-bg:#e6f1fb;--ok:#0f6e56;--ok-bg:#e1f5ee;--warn:#993c1d;--warn-bg:#faece7;--fs:17px;}
   *{box-sizing:border-box;}
   body{margin:0;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:13px;color:var(--tx);background:var(--bg2);line-height:1.7;}
   header{background:var(--bg);border-bottom:0.5px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;position:sticky;top:0;z-index:5;isolation:isolate;}
@@ -66,9 +66,9 @@
      新增主题色板与字体依视觉风格谱系参考命名，只描述视觉语言，不做作品归属。 */
      主题类挂在 body 上，只重定义变量 + 少量结构规则；show() 进出阅读视图时挂/摘，
      首页/对比/编辑视图不受影响；--fs（A+/A-）与风格正交，互不干扰。 */
-  .th-a{--bg:#f7f4ec;--bg2:#f1ecdf;--line:#ddd5c3;--line2:#c4b89f;--tx:#33302a;--tx2:#6d6552;--tx3:#8a8172;--ac:#9e2b25;--ac-bg:#f3e6e0;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;}
+  .th-a{--bg:#f7f4ec;--bg2:#f1ecdf;--line:#ddd5c3;--line2:#c4b89f;--tx:#33302a;--tx2:#6d6552;--tx3:#6f6656;--ac:#9e2b25;--ac-bg:#f3e6e0;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;}
   .th-b{--bg:#ffffff;--bg2:#fafafa;--line:#e6e5e1;--line2:#d3d2ce;--tx:#22211f;--tx2:#5c5b57;--tx3:#8f8e89;--ac:#185fa5;--ac-bg:#e8f1fa;font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;}
-  .th-c{--bg:#1e2025;--bg2:#262a31;--line:#34373d;--line2:#454a53;--tx:#d6d1c5;--tx2:#a9a496;--tx3:#8b8677;--ac:#b98f4d;--ac-bg:#2e2a20;--ok:#5dcaa5;--ok-bg:#1d2b26;--warn:#e0997b;--warn-bg:#33241d;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;}
+  .th-c{--bg:#1e2025;--bg2:#262a31;--line:#34373d;--line2:#454a53;--tx:#d6d1c5;--tx2:#a9a496;--tx3:#9a9586;--ac:#b98f4d;--ac-bg:#2e2a20;--ok:#5dcaa5;--ok-bg:#1d2b26;--warn:#e0997b;--warn-bg:#33241d;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;}
   .th-d{--bg:#fdfdfb;--bg2:#f4f3ee;--line:#e7e6e1;--line2:#d3d2cb;--tx:#29261f;--tx2:#6e6a5e;--tx3:#a3906c;--ac:#a3906c;--ac-bg:#f5efdf;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;}
   .th-e{--bg:#f3eee1;--bg2:#ede6d3;--line:#d6cbb0;--line2:#b3a67e;--tx:#2e2a22;--tx2:#6f6650;--tx3:#8a7f66;--ac:#2e4a62;--ac-bg:#e4e9ee;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;}
   /* f 宋刻本：皮纸暖米底、浓墨、朱丝栏界行与朱笔句读；字面取宋体衬线，行距放宽仿雕版 */
@@ -76,9 +76,9 @@
   /* g 包豪斯：黑白灰＋原色红、正交网格、几何无衬线；方角、粗标题、横线分节 */
   .th-g{--bg:#fbfbf9;--bg2:#f0f0ec;--line:#d0d0cc;--line2:#1c1c1c;--tx:#141414;--tx2:#4b4b48;--tx3:#7c7c78;--ac:#d2232a;--ac-bg:#fdeaea;--ok:#1f7a5a;--ok-bg:#e2f2eb;--warn:#b45b06;--warn-bg:#fbeee0;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;}
   /* h 浮世绘·蓝摺：木版套色以蓝为主调，平涂色块、方角、轮廓线，朱印作点缀 */
-  .th-h{--bg:#f2f6f6;--bg2:#e4eef0;--line:#c6d8dd;--line2:#88aebc;--tx:#173142;--tx2:#3d6377;--tx3:#7894a1;--ac:#b5462f;--ac-bg:#f7e9e4;--ok:#2f6b5f;--ok-bg:#e2efe9;--warn:#a25b28;--warn-bg:#f6e9dc;font-family:"Yu Mincho","Hiragino Mincho ProN","Songti SC","STSong",serif;}
+  .th-h{--bg:#f2f6f6;--bg2:#e4eef0;--line:#c6d8dd;--line2:#88aebc;--tx:#173142;--tx2:#3d6377;--tx3:#4a6b7a;--ac:#b5462f;--ac-bg:#f7e9e4;--ok:#2f6b5f;--ok-bg:#e2efe9;--warn:#a25b28;--warn-bg:#f6e9dc;font-family:"Yu Mincho","Hiragino Mincho ProN","Songti SC","STSong",serif;}
   /* i 敦煌土壁：暖沙底、赭墨、石青与土红，取壁画矿物色的层次 */
-  .th-i{--bg:#f2e6cd;--bg2:#e8d8b9;--line:#d6c09c;--line2:#b2936d;--tx:#4a3320;--tx2:#7a5a3c;--tx3:#9c8060;--ac:#2f6b6b;--ac-bg:#dceae7;--ok:#4b6b4a;--ok-bg:#e3ebdd;--warn:#a8452e;--warn-bg:#f5e0d5;font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;}
+  .th-i{--bg:#f2e6cd;--bg2:#e8d8b9;--line:#d6c09c;--line2:#b2936d;--tx:#4a3320;--tx2:#7a5a3c;--tx3:#6a5238;--ac:#2f6b6b;--ac-bg:#dceae7;--ok:#4b6b4a;--ok-bg:#e3ebdd;--warn:#a8452e;--warn-bg:#f5e0d5;font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;}
   /* j 水墨留白：浓墨、极淡底、大行距与细淡分隔，取南宋边角山水的留白 */
   .th-j{--bg:#fcfcfa;--bg2:#f2f2ef;--line:#e3e3df;--line2:#c9c9c4;--tx:#1d1f1d;--tx2:#55574f;--tx3:#8b8d86;--ac:#46534b;--ac-bg:#edf0ec;--ok:#3c6650;--ok-bg:#e8f0ea;--warn:#8c5a33;--warn-bg:#f4ebe2;font-family:"Songti SC","STSong","Noto Serif SC",serif;}
   /* k 装饰艺术：深墨绿底、金色对称线框、几何无装饰，第二套深色主题 */
@@ -157,6 +157,9 @@
   .menu-popup #ghPanel .row{display:flex;flex-direction:column;gap:6px;margin:6px 0;}
   .menu-popup #ghPanel input{width:100%;}
   .menu-popup #ghPanel > div:last-child{font-size:11px;color:var(--tx3);padding:4px 6px 8px;}
+  /* 无障碍 WCAG 2.4.7：键盘焦点可见（:focus-visible 仅键盘触发，鼠标点击不显示） */
+  :focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px;}
+  #editView .chips input:focus-visible{outline:1px solid var(--ac);}
   button{font:inherit;cursor:pointer;background:transparent;border:0.5px solid var(--line2);border-radius:6px;padding:5px 12px;color:var(--tx);}
   button:hover{border-color:var(--ac);color:var(--ac);}
   button.primary{background:var(--ac);border-color:var(--ac);color:#fff;}
@@ -3011,7 +3014,7 @@ function renderTagDrawer(q){
      只出现 1 次的占 82%，单独折叠，避免把有意义的词淹掉。搜索时搜全量，不分主栏/抽屉。 */
   const arr = allTags();
   const pool = q ? arr.filter(([t]) => t.includes(q)) : arr.filter(([t]) => !mainTags.has(t));
-  const chip = ([t,n]) => '<span class="chip' + (fTags.has(t)?" on":"") + '" data-t="' + escAttr(t) + '" title="' + tagKind(t) + '（' + n + ' 张）">' + esc(t) + '<span class="n">' + n + "</span></span>";
+  const chip = ([t,n]) => '<span class="chip' + (fTags.has(t)?" on":"") + '" role="button" tabindex="0" data-t="' + escAttr(t) + '" title="' + tagKind(t) + '（' + n + ' 张）">' + esc(t) + '<span class="n">' + n + "</span></span>";
   const many = pool.filter(([t,n]) => n >= 2), once = pool.filter(([t,n]) => n === 1);
   $("tagDrawerList").innerHTML = many.map(chip).join("")
     + (once.length ? '<div class="tagmore"><button id="tagOnceBtn" data-n="' + once.length + '">只出现 1 次的 ' + once.length + ' 个 ▾</button>' +
@@ -3036,9 +3039,9 @@ function footTagsHtml(c){
   const ts = sortTagsByCount(c.tags);          /* 卡面标签按全库数量从大到小：高频词先见 */
   const nav = ts.filter(isNavTag), rest = ts.filter(t => !isNavTag(t));
   if (rest.length && !footExpanded.has(c.uid))
-    return nav.map(t=>'<span class="tag" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join("")
-      + '<span class="tag" data-more="' + escAttr(c.uid) + '" style="background:var(--bg2);color:var(--tx3);">…+' + rest.length + "</span>";
-  return ts.map(t=>'<span class="tag" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join("");
+    return nav.map(t=>'<span class="tag" role="button" tabindex="0" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join("")
+      + '<span class="tag" role="button" tabindex="0" data-more="' + escAttr(c.uid) + '" style="background:var(--bg2);color:var(--tx3);">…+' + rest.length + "</span>";
+  return ts.map(t=>'<span class="tag" role="button" tabindex="0" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join("");
 }
 function bindFootTags(scope){
   scope.querySelectorAll(".tag[data-tagjump]").forEach(el => el.onclick = () => { fTags.add(el.dataset.tagjump); renderHome(); window.scrollTo(0,0); });
@@ -3047,7 +3050,7 @@ function bindFootTags(scope){
     if (!c) return;
     footExpanded.add(c.uid);
     const rest = sortTagsByCount(c.tags).filter(t => !isNavTag(t));   /* 展开的「…+N」同样按数量降序，与卡面顺序一致 */
-    el.insertAdjacentHTML("beforebegin", rest.map(t=>'<span class="tag" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join(""));
+    el.insertAdjacentHTML("beforebegin", rest.map(t=>'<span class="tag" role="button" tabindex="0" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join(""));
     el.remove();
     bindFootTags(scope);
   });
@@ -3087,8 +3090,8 @@ function cardBadges(c){
 function renderHome(){
   // 系列筛选
   $("seriesFilter").innerHTML =
-    '<span class="chip' + (fSeries==="全部"?" on":"") + '" data-s="全部">全部<span class="n">' + cards.length + "</span></span>" +
-    allSeries().map(s => '<span class="chip' + (fSeries===s?" on":"") + '" data-s="' + escAttr(s) + '">' + esc(s) + '<span class="n">' + cards.filter(c=>c.series.includes(s)).length + "</span></span>").join("");
+    '<span class="chip' + (fSeries==="全部"?" on":"") + '" role="button" tabindex="0" data-s="全部">全部<span class="n">' + cards.length + "</span></span>" +
+    allSeries().map(s => '<span class="chip' + (fSeries===s?" on":"") + '" role="button" tabindex="0" data-s="' + escAttr(s) + '">' + esc(s) + '<span class="n">' + cards.filter(c=>c.series.includes(s)).length + "</span></span>").join("");
   $("seriesFilter").querySelectorAll(".chip").forEach(el => el.onclick = () => { fSeries = el.dataset.s; renderHome(); });
   /* 标签筛选：主栏 = 全库热度 Top N（不分身份，谁热谁上）+ 当前选中的词（便于看见与取消）。
      不给冷门导航词保底：加勒比(1)、贸易管制(3) 这类同样按热度排，进不了 Top 就下抽屉，
@@ -3100,11 +3103,11 @@ function renderHome(){
   picked.forEach(x => inMain.add(x[0]));
   mainTags = inMain;
   const restN = tags.length - inMain.size;
-  const chipHtml = ([t,n]) => '<span class="chip' + (fTags.has(t)?" on":"") + (navWords.lenses.includes(t)?" lens":"") + '" data-t="' + escAttr(t) + '" title="' + tagKind(t) + '（' + n + ' 张）">' + esc(t) + '<span class="n">' + n + "</span></span>";
+  const chipHtml = ([t,n]) => '<span class="chip' + (fTags.has(t)?" on":"") + (navWords.lenses.includes(t)?" lens":"") + '" role="button" tabindex="0" data-t="' + escAttr(t) + '" title="' + tagKind(t) + '（' + n + ' 张）">' + esc(t) + '<span class="n">' + n + "</span></span>";
   const sep = (txt, tip) => '<span class="tagsep" title="' + tip + '">' + txt + "</span>";
   $("tagFilter").innerHTML = top.map(chipHtml).join("")
     + (picked.length ? sep("已选 ▸", "当前选中的标签，便于看见与取消") + picked.map(chipHtml).join("") : "")
-    + (restN ? '<span class="chip" id="moreTagsBtn">更多标签<span class="n">' + restN + '</span> ▾</span>' : "")
+    + (restN ? '<span class="chip" role="button" tabindex="0" id="moreTagsBtn">更多标签<span class="n">' + restN + '</span> ▾</span>' : "")
     || '<span style="font-size:12px;color:var(--tx3);">（暂无标签）</span>';
   $("tagFilter").querySelectorAll(".chip[data-t]").forEach(el => el.onclick = () => {
     const t = el.dataset.t;
@@ -3119,7 +3122,7 @@ function renderHome(){
   $("cardGrid").innerHTML = list.map(c =>
     '<div class="pcard">' +
       '<div style="display:flex;align-items:flex-start;gap:6px;"><input type="checkbox" class="cmp" title="加入对比" ' + (chosen.has(c.uid)?"checked":"") + '>' +
-      '<div style="flex:1;min-width:0;"><div class="ttl" data-open="' + escAttr(c.uid) + '">' + esc(c.slug) + "</div>" +
+      '<div style="flex:1;min-width:0;"><div class="ttl" role="button" tabindex="0" data-open="' + escAttr(c.uid) + '">' + esc(c.slug) + "</div>" +
       '<div class="meta">' + esc(coordLine(c)) + (c.series.length ? " · " + esc(c.series.join("/")) : "") + (c.update ? " · 更新 " + esc(c.update) : "") + "</div></div></div>" +
       '<div class="ov">' + esc(c.overview.replace(/\n/g," ") || "（无概述）") + "</div>" +
       '<div class="foot">' + footTagsHtml(c) + cardBadges(c) + "</div>" +
@@ -3350,7 +3353,7 @@ async function openCard(uid){
   setHdrTitle(headTitle, hdrMeta.length ? hdrMeta.join("") : "");
   let h = '<div class="rmeta rtags">' +
     '<button id="editCardBtn" type="button" title="在编辑视图中修改此卡（保存才会写回）">编辑此卡</button>' +
-    c.tags.map(t=>'<span class="tag" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join("") +
+    c.tags.map(t=>'<span class="tag" role="button" tabindex="0" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join("") +
     '　<label style="font-size:0.85em;color:var(--tx3);"><input type="checkbox" id="cmpAdd" style="width:auto;vertical-align:-2px;"> 加入对比</label></div>';
   h += topicStripHtml(c);
   h += miniMapHtml(c) + "<h3>概述</h3><div>" + mdHtml(c.overview || "（待补）", c) + "</div>";
@@ -4468,6 +4471,27 @@ $("navNext").onclick = () => {
   const idx = cards.findIndex(c => c.uid === curReaderUid);
   if (idx >= 0 && idx < cards.length - 1) openCard(cards[idx + 1].uid);
 };
+
+/* 无障碍：键盘激活所有 role=button 的非原生控件（Enter / Space，Space 阻止页面滚动）。
+   与 onclick 共用同一 click 事件，状态与鼠标路径完全一致。 */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const el = e.target;
+  if (!el || el.getAttribute("role") !== "button" || !el.hasAttribute("tabindex")) return;
+  e.preventDefault();
+  el.click();
+});
+/* 阅读视图键盘快捷键：← → 翻卡、Esc 回书架；输入框、灯箱、抽屉打开时不接管。 */
+document.addEventListener("keydown", e => {
+  if ($("readerView").style.display === "none") return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const tag = e.target && e.target.tagName;
+  if (tag && /^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+  if ($("lightbox").style.display === "block" || $("topicDrawer").classList.contains("on")) return;
+  if (e.key === "ArrowLeft"){ e.preventDefault(); $("navPrev").click(); }
+  else if (e.key === "ArrowRight"){ e.preventDefault(); $("navNext").click(); }
+  else if (e.key === "Escape"){ e.preventDefault(); goHome(); }
+});
 
 /* ================= #5b 阅读页字号（A+ / A−，默认 17px，localStorage 记忆） ================= */
 const FS_KEY = "nb-reader-fs";
