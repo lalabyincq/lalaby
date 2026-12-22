@@ -383,6 +383,7 @@
   #graphSvg{touch-action:none;}
   /* 阅读页局部地图（v2：可缩放/拖动，圆点随放大变大） */
   .minimap{margin:8px 0 2px;position:relative;}
+  .mmnote{font-size:11px;color:var(--tx3);line-height:1.5;margin:4px 2px 0;overflow-wrap:break-word;}  /* 坐标精度提示(R3-1)：普通文档流，宽度随容器，手机不溢出 */
   .minimap svg{display:block;width:min(720px,100%);background:#d9e8f3;border:0.5px solid var(--line);border-radius:10px;
     touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
   .minimap svg:active{cursor:grabbing;}
@@ -712,7 +713,7 @@
         <span id="mapCount"></span>
       </div>
       <div id="mapBox"><div id="mapBtns"><button id="mzIn" title="放大">＋</button><button id="mzOut" title="缩小">－</button><button id="mzReset" title="复位">⌂</button></div><svg id="mapSvg" preserveAspectRatio="xMidYMid meet"></svg></div>
-      <div class="mlegend">圆点=有坐标的卡片（颜色同系列配色）：单击圆点加入/取消对比（选中点加亮描边），双击进入卡片（同城多卡弹列表：单击行选中、双击行进卡）；拖动滑块只看某年及以前的点，其余变淡。滚轮缩放 / 拖动平移 / 双击空白或 ⌂ 复位（手机用右侧 ＋－⌂）。底图为离线海岸线+湖泊+河流，不显示现代国界。</div>
+      <div class="mlegend">圆点=有坐标的卡片（颜色同系列配色）：单击圆点加入/取消对比（选中点加亮描边），双击进入卡片（同城多卡弹列表：单击行选中、双击行进卡）；拖动滑块只看某年及以前的点，其余变淡。滚轮缩放 / 拖动平移 / 双击空白或 ⌂ 复位（手机用右侧 ＋－⌂）。底图为离线海岸线+湖泊+河流，不显示现代国界。坐标为遗址/旧址近似定位，精度约 1 公里，历史政区边界以时属字段为准。</div>
     </div>
   </div>
 
@@ -2156,6 +2157,7 @@ function miniMapHtml(c){
     '<circle class="mmself" ' + pos(me) + ' r="1"/>' +
     '<text class="mmlab" data-mx="' + me[0].toFixed(1) + '" data-my="' + me[1].toFixed(1) + '" ' + pos(me) + '>' + esc(nm) + '</text>' +
     '</svg>' +
+    '<div class="mmnote">坐标为遗址/旧址近似定位，精度约 1 公里，历史政区边界以时属字段为准。</div>' +
     '</div>';
 }
 function mmEl(){ return document.getElementById("mmSvg"); }
@@ -3526,7 +3528,7 @@ const BUILTIN = {
   chronicle: {
     name:"编年卡片", folder:"编年",
     req:["年份","地点"],
-    dims:["环境与地理","科技","经济","政治","社会","日常生活","哲学与思想","艺术"],
+    dims:["环境与地理","科技","经济","政治","社会","日常生活","哲学与思想","艺术"],  /* 维度分层约定(2026-12-22)：上游约束维(环境与地理·科技)建议必填，组织层(经济·政治·社会)择要，经验层(日常·哲学·艺术)有则写。此为写作优先级，dims 顺序与字段均不变。 */
     dimHints:{
       "政治":"谁说了算？权力怎么分配？——例：君主官僚制成熟期，科举文官主导朝政。",
       "经济":"人们靠什么谋生？买卖怎么进行？——例：纸币会子流通，瓦舍勾栏构成庞大服务业经济。",
