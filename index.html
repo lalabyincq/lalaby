@@ -3070,7 +3070,7 @@ function allSeries(){
   return [...m.keys()].sort();
 }
 function cardHaystack(c){
-  return [c.slug, (c.aliases || []).join(" "), c.sub || "", c.overview, c.tags.join(" "), c.series.join(" "), c.sections.map(s=>s.title+" "+s.body).join(" ")].join("\n");
+  return [c.slug, (c.fields && c.fields["对象"]) || "", (c.aliases || []).join(" "), c.sub || "", c.overview, c.tags.join(" "), c.series.join(" "), c.sections.map(s=>s.title+" "+s.body).join(" ")].join("\n");
 }
 function filteredCards(){
   const q = $("searchInput").value.trim().toLowerCase();
