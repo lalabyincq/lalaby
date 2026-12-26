@@ -34,6 +34,13 @@
     - 「> 读法：」块改为原生 <details> 折叠：summary 标签 =「读法」徽标 + 首句预览（约 28 字，剥 ** 与 [[双链]]），点开看全文
     - 纯前端识别，不动任何卡片数据；读法行格式全库统一（> 读法：单行），锚点可靠
     - 朗读模块：折叠读法只读展开后的正文，跳过 summary 标签；图注/普通引文块不受影响
+  v6.9 2026-12-26 检索修复（会诊 P1-2）：
+    - 分词 AND（空格/逗号/顿号分隔）+ 字段加权排序（卡名/对象 10、地点/别名/副题 9、标签 7、节标题 6、正文 5；
+      同分看双链度数）+ 结果计数与「主要命中字段」+ 0 结果报因（逐词命中数 / 是否被筛选排除）
+    - 异名表（索引/异名表.json → 卡片索引 syn）：任一写法命中同组（伊斯坦布尔→君士坦丁堡族、東羅馬=东罗马）
+    - 地点分面下拉（索引派生 pk/pg 地点族：北京/大都、君士坦丁堡/伊斯坦布尔…精确匹配）
+    - 阅读页命中定位（从搜索结果进卡自动滚到第一个命中节并描边）；卡面显示命中字段与「正文未载入」
+    - 输入 120ms 防抖；字段串缓存 c._hs（全文读入后自动失效重算）；页脚新增「版权与使用声明」链接
 -->
 <style>
   :root{--bg:#ffffff;--bg2:#f5f4f0;--line:#d9d7cf;--line2:#b4b2a9;--tx:#2c2c2a;--tx2:#5f5e5a;--tx3:#6b6a64;--ac:#185fa5;--ac-bg:#e6f1fb;--ok:#0f6e56;--ok-bg:#e1f5ee;--warn:#993c1d;--warn-bg:#faece7;--fs:17px;}
@@ -667,8 +674,10 @@
     <!-- 书架 -->
     <div id="shelfPane">
       <div class="toolbar">
-        <input type="search" id="searchInput" placeholder="搜索：关键词 / 标签 / 概述 / 正文……">
+        <input type="search" id="searchInput" placeholder="搜索：多词空格分隔（且）· 卡名/副题/对象/地点/别名/标签/正文">
+        <select id="placeSel" title="地点分面：同城异名已归为一族（如 北京/大都、君士坦丁堡/伊斯坦布尔）"><option value="">地点：全部</option></select>
         <select id="sortSel">
+          <option value="rel" selected>最相关（搜索时）</option>
           <option value="yearAsc">按年份 早→晚</option>
           <option value="yearDesc">按年份 晚→早</option>
           <option value="updated">按更新日期</option>
@@ -686,6 +695,7 @@
         </div>
       </div>
 
+      <div id="searchStat" style="font-size:12px;color:var(--tx3);margin:0 2px 8px;line-height:1.5;"></div>
       <div class="grid" id="cardGrid"></div>
     </div>
 
@@ -905,6 +915,7 @@ let localTxtHandles = new Map();   // 本地：卡片.md 路径 -> FileHandle（
 let imgUrlCache = new Map();       // 路径 -> objectURL
 
 let fSeries = "全部";
+let fPlace = "";                   /* 2026-12-26 地点分面：地点族 pk（同城异名归一族） */
 let fTags = new Set();
 let chosen = new Set();            // 对比所选 uid
 let curReaderUid = null;
@@ -1076,6 +1087,7 @@ function ingest(rawItems){
     });
     return c;
   });
+  buildSynMap(SYN_SRC);
   reindexMaps();
 }
 function reindexMaps(){
@@ -1126,12 +1138,15 @@ function ingestIndex(idx, bp){
       overview: ic.ov || "", sections: [], links: ic.links || [], imgRefs: ic.imgs || [],
       rel: ic.rel || [], weak: ic.weak || [],
       placeholders: [], yearKey: (ic.y == null ? null : ic.y),
+      pk: ic.pk || "", pg: ic.pg || [],   /* 地点族（gen_index 派生：同地异名归一族；全文读入后仍保留） */
       sha: ic.sha, summaryOnly: true
     };
     c.arrays = { "标签": c.tags.slice(), "系列": c.series.slice() };
     c.missingImgs = c.imgRefs.filter(ref => !knownImages.has(c.repoDir + "/" + ref));
     return c;
   });
+  SYN_SRC = idx.syn || {};
+  buildSynMap(SYN_SRC);
   reindexMaps();
 }
 let _allFullPromise = null;
@@ -1172,6 +1187,7 @@ async function ensureFull(c, sig){
   full.missingImgs = full.imgRefs.filter(ref => !knownImages.has(dir + "/" + ref));
   const keepSub = c.sub || "";
   Object.assign(c, full);
+  c._hs = null;      /* 检索缓存置空：全文读入后正文/节标题才可检索（2026-12-26） */
   c.sub = keepSub;   /* 副题来自索引（派生自 索引/副题.json），全文解析不含它，读完正文后保留 */
   c.summaryOnly = false;
   return c;
@@ -3069,19 +3085,114 @@ function allSeries(){
   for (const c of cards) for (const s of c.series) m.set(s, (m.get(s)||0)+1);
   return [...m.keys()].sort();
 }
-function cardHaystack(c){
-  return [c.slug, (c.fields && c.fields["对象"]) || "", (c.aliases || []).join(" "), c.sub || "", c.overview, c.tags.join(" "), c.series.join(" "), c.sections.map(s=>s.title+" "+s.body).join(" ")].join("\n");
+/* ===== 检索 v2（2026-12-26）：分词 AND + 字段加权排序 + 结果计数 + 0 结果报因 + 地点分面 + 异名表 =====
+   规则：空白/顿号/逗号分词，词间取「且」；每词按字段权重取最高命中（卡名/对象 10、地点/别名/副题 9、
+   标签 7、节标题 6、正文 5），总分降序；异名表（索引/异名表.json → 卡片索引 syn）任一写法命中全组。
+   字段串缓存 c._hs，全文读入（ensureFull）后置空重算。 */
+const SYN_MAP = {};
+let SYN_SRC = {};                  /* 索引顶层 syn（异名表）原样存一份：ingest 走纯文本路径时也能重建 */
+function buildSynMap(syn){
+  for (const k in SYN_MAP) delete SYN_MAP[k];
+  for (const k in (syn || {})){
+    const g = [];
+    [k].concat(syn[k] || []).forEach(x => { const v = String(x).toLowerCase().trim(); if (v && g.indexOf(v) < 0) g.push(v); });
+    g.forEach(v => { SYN_MAP[v] = g; });
+  }
+}
+const HS_FIELDS = [["slug",10,"卡名"],["obj",10,"对象"],["place",9,"地点"],["alias",9,"别名"],["sub",9,"副题"],["tags",7,"标签"],["titles",6,"节标题"],["body",5,"正文"]];
+function hayOf(c){
+  if (c._hs) return c._hs;
+  const f = c.fields || {};
+  c._hs = {
+    slug: String(c.slug || "").toLowerCase(),
+    obj: String(f["对象"] || "").toLowerCase(),
+    place: String(f["地点"] || "").toLowerCase(),
+    alias: (c.aliases || []).join(" ").toLowerCase(),
+    sub: String(c.sub || "").toLowerCase(),
+    tags: (c.tags || []).join(" ").toLowerCase(),
+    titles: (c.sections || []).map(s => s.title).join(" ").toLowerCase(),
+    body: ([c.overview || ""].concat((c.sections || []).map(s => s.body || ""))).join("\n").toLowerCase()
+  };
+  return c._hs;
+}
+function parseQuery(raw){
+  const q = String(raw || "").trim().toLowerCase();
+  return q ? q.split(/[\s\u3000,，、;；]+/).filter(Boolean) : [];
+}
+function altsOf(t){ return SYN_MAP[t] || [t]; }
+function fieldHas(hay, alts){
+  for (let i = 0; i < alts.length; i++) if (hay.indexOf(alts[i]) >= 0) return true;
+  return false;
+}
+let SEARCH_TERMS = [];             /* 当前生效检索词（阅读页命中定位用） */
+let SEARCH_LABELS = {};            /* uid -> 命中字段标签串 */
+let _lastStat = "";
+function scoreCard(c, terms){
+  const h = hayOf(c);
+  let score = 0; const labels = [];
+  for (let i = 0; i < terms.length; i++){
+    const alts = altsOf(terms[i]);
+    let best = 0, bestLab = "";
+    for (let j = 0; j < HS_FIELDS.length; j++){
+      if (HS_FIELDS[j][1] > best && fieldHas(h[HS_FIELDS[j][0]], alts)){ best = HS_FIELDS[j][1]; bestLab = HS_FIELDS[j][2]; }
+    }
+    if (!best) return null;                       /* AND：任一词不命中即淘汰 */
+    score += best;
+    if (bestLab && labels.indexOf(bestLab) < 0) labels.push(bestLab);
+  }
+  if (terms.length === 1){
+    const t = terms[0];
+    if (h.slug === t) score += 40;
+    else if (h.slug.indexOf(t) >= 0) score += 12;
+    if (h.sub && h.sub.indexOf(t) >= 0) score += 8;
+    if (h.obj && h.obj.indexOf(t) >= 0) score += 8;
+  }
+  return { score, labels };
+}
+function termHitCard(c, t){
+  const h = hayOf(c), alts = altsOf(t);
+  for (let j = 0; j < HS_FIELDS.length; j++) if (fieldHas(h[HS_FIELDS[j][0]], alts)) return true;
+  return false;
+}
+function baseCards(){
+  return cards.filter(c =>
+    (fSeries === "全部" || c.series.includes(fSeries)) &&
+    (!fPlace || c.pk === fPlace) &&
+    (!fTags.size || [...fTags].every(t => cardHasTag(c, t)))
+  );
 }
 function filteredCards(){
-  const q = $("searchInput").value.trim().toLowerCase();
-  let list = cards.filter(c =>
-    (fSeries === "全部" || c.series.includes(fSeries)) &&
-    (!fTags.size || [...fTags].every(t => cardHasTag(c, t))) &&
-    (!q || cardHaystack(c).toLowerCase().includes(q))
-  );
+  const base = baseCards();
+  const terms = parseQuery($("searchInput").value);
+  SEARCH_TERMS = terms;
+  SEARCH_LABELS = {};
+  let list, stat = "";
+  if (!terms.length){
+    list = base;
+  } else {
+    const scored = [];
+    for (const c of base){
+      const r = scoreCard(c, terms);
+      if (r){ scored.push({ c, s: r.score, labels: r.labels }); SEARCH_LABELS[c.uid] = r.labels.slice(0, 3).join("·"); }
+    }
+    scored.sort((a, b) => b.s - a.s || ((b.c.links || []).length - (a.c.links || []).length) || ((a.c.yearKey == null ? 1e9 : a.c.yearKey) - (b.c.yearKey == null ? 1e9 : b.c.yearKey)) || String(a.c.slug).localeCompare(String(b.c.slug)));   /* 同分先看双链度数（枢纽卡优先），再按年、卡名 */
+    list = scored.map(x => x.c);
+    const labSet = [];
+    for (const x of scored.slice(0, 12)) for (const l of x.labels) if (labSet.indexOf(l) < 0) labSet.push(l);
+    stat = "命中 " + list.length + " 张" + (labSet.length ? " · 主要命中字段：" + labSet.slice(0, 4).join("、") : "");
+    if (!list.length){
+      const per = terms.map(t => "「" + t + "」" + base.filter(c => termHitCard(c, t)).length);
+      const outN = cards.filter(c => terms.every(t => termHitCard(c, t))).length;
+      stat = "没有卡片同时包含 " + terms.map(t => "「" + t + "」").join(" ") + "。单词命中：" + per.join("、") +
+        (outN ? "；不套用系列/标签/地点筛选时有 " + outN + " 张，可能是筛选条件把结果排除了。"
+              : "；去掉筛选后仍为 0——多词之间是「且」关系，试试更短的词或换一种同义写法。");
+    }
+  }
   const sort = $("sortSel").value;
-  if (sort === "yearDesc") list = list.slice().sort((a,b)=>(b.yearKey==null?-1:b.yearKey)-(a.yearKey==null?-1:a.yearKey) || b.slug.localeCompare(a.slug));
-  else if (sort === "updated") list = list.slice().sort((a,b)=>(b.update||"").localeCompare(a.update||""));
+  if (sort === "yearDesc") list = list.slice().sort((a, b) => (b.yearKey == null ? -1e9 : b.yearKey) - (a.yearKey == null ? -1e9 : a.yearKey) || String(b.slug).localeCompare(String(a.slug)));
+  else if (sort === "yearAsc") list = list.slice().sort((a, b) => (a.yearKey == null ? 1e9 : a.yearKey) - (b.yearKey == null ? 1e9 : b.yearKey) || String(a.slug).localeCompare(String(b.slug)));
+  else if (sort === "updated") list = list.slice().sort((a, b) => String(b.update || "").localeCompare(String(a.update || "")));
+  _lastStat = stat;
   return list;
 }
 function coordLine(c){
@@ -3102,6 +3213,16 @@ function renderHome(){
     '<span class="chip' + (fSeries==="全部"?" on":"") + '" role="button" tabindex="0" data-s="全部">全部<span class="n">' + cards.length + "</span></span>" +
     allSeries().map(s => '<span class="chip' + (fSeries===s?" on":"") + '" role="button" tabindex="0" data-s="' + escAttr(s) + '">' + esc(s) + '<span class="n">' + cards.filter(c=>c.series.includes(s)).length + "</span></span>").join("");
   $("seriesFilter").querySelectorAll(".chip").forEach(el => el.onclick = () => { fSeries = el.dataset.s; renderHome(); });
+  /* 地点分面（2026-12-26）：按索引派生 pk 精确匹配，同城异名归一族 */
+  const psel = $("placeSel");
+  if (psel){
+    if (fPlace && !cards.some(c => c.pk === fPlace)) fPlace = "";
+    const pc = new Map();
+    for (const c of cards) if (c.pk) pc.set(c.pk, (pc.get(c.pk) || 0) + 1);
+    const plist = [...pc.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+    psel.innerHTML = '<option value="">地点：全部（' + plist.length + ' 族）</option>' +
+      plist.map(([k, n]) => '<option value="' + escAttr(k) + '"' + (fPlace === k ? " selected" : "") + '>' + esc(k) + "（" + n + "）</option>").join("");
+  }
   /* 标签筛选：主栏 = 全库热度 Top N（不分身份，谁热谁上）+ 当前选中的词（便于看见与取消）。
      不给冷门导航词保底：加勒比(1)、贸易管制(3) 这类同样按热度排，进不了 Top 就下抽屉，
      否则会出现「主栏里的词比抽屉里最热的还冷」的倒挂。代价：罕见地区词要点开更多才找得到。 */
@@ -3128,6 +3249,9 @@ function renderHome(){
   if (mb) mb.onclick = toggleTagDrawer;
   // 卡片网格
   const list = filteredCards();
+  const ss = $("searchStat");
+  if (ss) ss.textContent = _lastStat || "";
+  if ($("placeSel") && $("placeSel").value !== fPlace) $("placeSel").value = fPlace;
   $("cardGrid").innerHTML = list.map(c =>
     '<div class="pcard">' +
       '<div style="display:flex;align-items:flex-start;gap:6px;"><input type="checkbox" class="cmp" title="加入对比" ' + (chosen.has(c.uid)?"checked":"") + '>' +
@@ -3135,6 +3259,7 @@ function renderHome(){
       (c.sub ? '<div class="psub">' + esc(c.sub) + "</div>" : "") +
       '<div class="meta">' + esc(coordLine(c)) + (c.series.length ? " · " + esc(c.series.join("/")) : "") + (c.update ? " · 更新 " + esc(c.update) : "") + "</div></div></div>" +
       '<div class="ov">' + esc(c.overview.replace(/\n/g," ") || "（无概述）") + "</div>" +
+      (SEARCH_TERMS.length && SEARCH_LABELS[c.uid] ? '<div class="phit" style="font-size:11px;color:var(--tx3);margin-top:2px;">命中：' + esc(SEARCH_LABELS[c.uid]) + (c.summaryOnly ? " · 正文未载入" : "") + "</div>" : "") +
       '<div class="foot">' + footTagsHtml(c) + cardBadges(c) + "</div>" +
     "</div>").join("") || '<div style="color:var(--tx3);font-size:13px;grid-column:1/-1;">没有符合筛选条件的卡片。</div>';
   $("cardGrid").querySelectorAll(".ttl").forEach(el => el.onclick = () => openCard(el.dataset.open));
@@ -3147,8 +3272,11 @@ function renderHome(){
   });
   updateCmpBar();
 }
-$("searchInput").addEventListener("input", renderHome);
+let _searchTimer = null;
+$("searchInput").addEventListener("input", () => { clearTimeout(_searchTimer); _searchTimer = setTimeout(renderHome, 120); });
+$("searchInput").addEventListener("keydown", e => { if (e.key === "Enter"){ clearTimeout(_searchTimer); renderHome(); } });
 $("sortSel").addEventListener("change", renderHome);
+$("placeSel").addEventListener("change", () => { fPlace = $("placeSel").value; renderHome(); });
 $("cmpGoBtn").addEventListener("click", () => { cmpForceMode = null; openCompare(); });
 $("cmpGoBtn").addEventListener("touchend", (e) => { e.preventDefault(); cmpForceMode = null; openCompare(); });
 // #4 对比模式手动切换
@@ -3402,7 +3530,33 @@ async function openCard(uid){
   $("navNext").disabled = ci < 0 || ci >= cards.length - 1;
   window.scrollTo(0,0);
   buildToc();         // 目录在正文渲染完且滚动复位后生成（先复位再算高亮，否则 spy 会拿上一卡的滚动位置）
+  locateReaderHit();  // 2026-12-26：从搜索结果进来时，定位到第一个命中节并描边后滚到位
   materializeImages($("readerBox"));
+}
+
+/* 检索命中定位（2026-12-26）：按当前检索词扫描各 h3 节及其正文，命中第一节描边并滚到该处 */
+function locateReaderHit(){
+  const terms = SEARCH_TERMS || [];
+  if (!terms.length) return;
+  const box = $("readerBox");
+  if (!box) return;
+  const has = txt => terms.some(t => altsOf(t).some(a => txt.indexOf(a) >= 0));
+  const hs = [...box.querySelectorAll("h3")];
+  for (const h of hs){
+    let txt = (h.textContent || "").toLowerCase();
+    let node = h.nextElementSibling;
+    while (node && node.tagName !== "H3" && !(node.classList && node.classList.contains("relbox"))){
+      txt += " " + (node.textContent || "").toLowerCase();
+      node = node.nextElementSibling;
+    }
+    if (has(txt)){
+      h.style.outline = "2px dashed var(--tx3, #999)";
+      h.style.outlineOffset = "4px";
+      h.style.borderRadius = "4px";
+      try { tocJumpTo(h); } catch(e){}
+      return;
+    }
+  }
 }
 
 /* ================= 阅读页目录（⌂ 上方半透明浮层） =================
@@ -4700,5 +4854,8 @@ show("emptyView");
     </div>
   </aside>
 </div>
+<footer id="siteFoot" style="max-width:1100px;margin:28px auto 0;padding:14px 20px 28px;font-size:12px;line-height:1.7;color:var(--tx3);border-top:0.5px solid var(--line,#ddd);text-align:center;">
+  编年卡片 Yearlog · 个人学习研究用知识库（非商业） · <a href="notice.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">版权与使用声明</a>
+</footer>
 </body>
 </html>
