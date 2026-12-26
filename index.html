@@ -41,6 +41,9 @@
     - 地点分面下拉（索引派生 pk/pg 地点族：北京/大都、君士坦丁堡/伊斯坦布尔…精确匹配）
     - 阅读页命中定位（从搜索结果进卡自动滚到第一个命中节并描边）；卡面显示命中字段与「正文未载入」
     - 输入 120ms 防抖；字段串缓存 c._hs（全文读入后自动失效重算）；页脚新增「版权与使用声明」链接
+  v6.10 2026-12-26 取消公开页手动修改入口：
+    - 新增 READER_ONLY 只读开关：仅本机 file:// 或 localhost/127.0.0.1 允许编辑；
+      公开站（sync 固化为 true）无「+ 新增卡片」、无「编辑此卡」、编辑视图不可进入、写通道（ghPut/saveSlice/saveInbox）拒绝
 -->
 <style>
   :root{--bg:#ffffff;--bg2:#f5f4f0;--line:#d9d7cf;--line2:#b4b2a9;--tx:#2c2c2a;--tx2:#5f5e5a;--tx3:#6b6a64;--ac:#185fa5;--ac-bg:#e6f1fb;--ok:#0f6e56;--ok-bg:#e1f5ee;--warn:#993c1d;--warn-bg:#faece7;--fs:17px;}
@@ -640,7 +643,7 @@
         <button id="ghTestBtn" title="只测试，不读取卡片">测试连接</button>
         <span id="ghStatus"></span>
       </div>
-      <div style="font-size:11px;color:var(--tx3);">令牌只存本机 localStorage；阅读只读，编辑保存才提交仓库。</div>
+      <div id="ghHint" style="font-size:11px;color:var(--tx3);">令牌只存本机 localStorage；阅读只读，编辑保存才提交仓库。</div>
     </details>
     <button id="pickBtn">选择项目文件夹（电脑）</button>
   </div>
@@ -904,6 +907,13 @@
 <script>
 "use strict";
 
+/* ===== 2026-12-26：手动修改入口只在本机开放（公开站只读） =====
+   READER_ONLY=true 时：无「+ 新增卡片」、无「编辑此卡」、编辑视图不可进入、写通道全部拒绝。
+   判定：仅 file:// 或 localhost/127.0.0.1 算本机；sync_tool_to_public.py 推公开仓库时会把
+   下一行的 PUBLIC_READER_ONLY 占位 false 固化为 true，公开页从此没有编辑入口。 */
+const EDIT_LOCAL = (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
+const READER_ONLY = /*PUBLIC_READER_ONLY*/true || !EDIT_LOCAL;
+
 /* ================= 状态 ================= */
 let source = null;                 // {type:"local", root} | {type:"gh"}
 let cards = [];                    // 解析后的卡片
@@ -950,6 +960,7 @@ function fileB64(file){
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(",")[1]); r.onerror = rej; r.readAsDataURL(file); });
 }
 async function ghPut(path, b64, message){
+  if (READER_ONLY) throw new Error("只读版不提供写入（请在本地 index.html 编辑）");
   let sha = null;
   const g = await fetch(ghApiUrl(path), { headers: ghHeaders() });
   if (g.ok) sha = (await g.json()).sha;
@@ -1392,13 +1403,13 @@ async function loadGh(){
   } catch(e){ setMsg(e.message); ghStatus(e.message, false); }
 }
 function preIngest(){
-  $("newCardBtn").style.display = "";   // v4：连上数据源即可新增（空库也能建第一张）
+  if (!READER_ONLY) $("newCardBtn").style.display = "";   // v4：连上数据源即可新增（空库也能建第一张）；只读版永不显示
   loadSeriesConfig();                  // v4：系列注册表以库内 模板/系列配置.md 为准
   loadLensConfig();                    // 导航词（透镜映射表+地区词表）以库内 README 登记为准
 }
 function finishLoad(items, statusText){
   preIngest();
-  if (!items.length){ setMsg("数据源里没有找到卡片（需要 卡片/系列/坐标/卡片.md 结构）。点右上角「+ 新增卡片」建第一张。"); return; }
+  if (!items.length){ setMsg("数据源里没有找到卡片（需要 卡片/系列/坐标/卡片.md 结构）。" + (READER_ONLY ? "" : "点右上角「+ 新增卡片」建第一张。")); return; }
   ingest(items);
   afterIngest(statusText);
 }
@@ -1775,6 +1786,7 @@ function setHdrTitle(s, metaHtml){
   document.title = t === "阅读卡片" ? t : t + " · 阅读卡片";
 }
 function show(view){
+  if (READER_ONLY && view === "editView") view = cards.length ? "homeView" : "emptyView";   /* 只读版：编辑视图不可进入 */
   for (const v of ["emptyView","homeView","readerView","compareView","editView"]) $(v).style.display = v === view ? "" : "none";
   $("homeBtn").style.display = (view === "readerView" || view === "compareView" || view === "editView") ? "" : "none";
   if (view !== "readerView") setHdrTitle("阅读卡片");
@@ -3490,7 +3502,7 @@ async function openCard(uid){
   if (optBits.length) hdrMeta.push('<span class="hm-opt">' + optBits.join(" · ") + '</span>');
   setHdrTitle(headTitle, hdrMeta.length ? hdrMeta.join("") : "");
   let h = (c.sub ? '<div class="rsub">' + esc(c.sub) + '</div>' : "") + '<div class="rmeta rtags">' +
-    '<button id="editCardBtn" type="button" title="在编辑视图中修改此卡（保存才会写回）">编辑此卡</button>' +
+    (READER_ONLY ? '' : '<button id="editCardBtn" type="button" title="在编辑视图中修改此卡（保存才会写回）">编辑此卡</button>') +
     c.tags.map(t=>'<span class="tag" role="button" tabindex="0" data-tagjump="' + escAttr(t) + '">' + esc(t) + "</span>").join("") +
     '　<label style="font-size:0.85em;color:var(--tx3);"><input type="checkbox" id="cmpAdd" style="width:auto;vertical-align:-2px;"> 加入对比</label></div>';
   h += topicStripHtml(c);
@@ -3515,7 +3527,7 @@ async function openCard(uid){
     l.style.display = on ? "" : "none";
     wb.textContent = "正文顺带提及 " + (wb.dataset.n || "") + " 处 " + (on ? "▴" : "▾");
   };
-  $("editCardBtn").onclick = () => startEditCard(c.uid);   // v4：读 → 编辑同一卡片
+  if ($("editCardBtn")) $("editCardBtn").onclick = () => startEditCard(c.uid);   // v4：读 → 编辑同一卡片（只读版无此钮）
   const addBox = $("cmpAdd");
   addBox.checked = chosen.has(c.uid);
   addBox.onchange = () => {
@@ -4406,6 +4418,7 @@ async function finishSaved(rec, savedDesc){
   }
 }
 async function saveSlice(){
+  if (READER_ONLY){ setStatus("只读版不提供写入。", "err"); return; }
   let r;
   try{ r = buildMarkdown(); }catch(e){ setStatus("构建卡片失败：" + e.message + "（请截图反馈）", "err"); return; }
   if (!r){ setStatus("请填写必填坐标（✱ 标记）："+tpl().req.join("、")+"。", "err"); return; }
@@ -4486,6 +4499,7 @@ async function saveSlice(){
   }catch(e){ setStatus("保存失败：" + e.message, "err"); }
 }
 async function saveInbox(){
+  if (READER_ONLY){ setStatus("只读版不提供写入。", "err"); return; }
   const r = buildMarkdown();
   const t = tpl(), f = r ? r.fields : collectFields();
   const now = new Date();
@@ -4550,6 +4564,7 @@ function blankForm(){
   renderAll();
 }
 function startNewCard(){
+  if (READER_ONLY) return;
   if (!source){ setMsg("请先连接项目文件夹或 GitHub 主库。"); return; }
   blankForm();
   show("editView");
@@ -4563,6 +4578,7 @@ async function readRelFile(rt, rel){
   return await (await fh.getFile()).text();
 }
 async function startEditCard(uid){
+  if (READER_ONLY) return;
   const c = cards.find(x => x.uid === uid);
   if (!c || !source) return;
   try{
@@ -4814,6 +4830,10 @@ $("ghSave").onclick = () => {
   loadGh();
 };
 fillGhForm();
+if (READER_ONLY){
+  const _h = $("ghHint"); if (_h) _h.textContent = "令牌只存本机 localStorage；当前为只读阅读版，不提供修改卡片的入口。";
+  const _nb = $("newCardBtn"); if (_nb) _nb.style.display = "none";
+}
 show("emptyView");
 
 /* v3：记住的文件夹——本会话已授权则自动连；跨会话只显示一键「继续使用」（授权必须由用户手势触发）。无记忆时沿用 GitHub 自动连接 */
